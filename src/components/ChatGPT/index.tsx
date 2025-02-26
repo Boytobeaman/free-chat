@@ -13,12 +13,14 @@ const ChatGPT = (props: ChatGPTProps) => {
 
   return (
     <div className="chat-wrapper">
-      {messages.map((message, index) => (
-        <MessageItem key={index} message={message} />
-      ))}
-      {currentMessage.current && (
-        <MessageItem message={{ content: currentMessage.current, role: ChatRole.Assistant }} />
-      )}
+      <div className="chat-message-wrap">
+        {messages.map((message, index) => (
+          <MessageItem key={index} message={message} />
+        ))}
+        {currentMessage.current && (
+          <MessageItem message={{ content: currentMessage.current, role: ChatRole.Assistant }} />
+        )}
+      </div>
       <SendBar
         loading={loading}
         disabled={disabled}

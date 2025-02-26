@@ -7,7 +7,10 @@ import { ChatGPTProps, ChatMessage, ChatRole } from './interface'
 
 const scrollDown = throttle(
   () => {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+    let chatWrap = document.querySelector('.chat-message-wrap');
+    if (chatWrap) {
+      window.scrollTo({ top: chatWrap.scrollHeight, behavior: 'smooth' })
+    }
   },
   300,
   {
