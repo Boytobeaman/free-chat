@@ -98,7 +98,7 @@ const SendBar = (props: SendBarProps) => {
         </div>
         <div className='most-ask-q'>
           {mostAskedQuestions.map((item) => 
-          (<Button shape="round" key={item} size={'default'} onClick={() =>{
+          (<Button shape="round" key={item} onClick={() =>{
             if(inputRef.current){
               inputRef.current.value=item
             }
