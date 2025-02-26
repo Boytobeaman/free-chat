@@ -9,7 +9,7 @@ const scrollDown = throttle(
   () => {
     let chatWrap = document.querySelector('.chat-message-wrap');
     if (chatWrap) {
-      window.scrollTo({ top: chatWrap.scrollHeight, behavior: 'smooth' })
+      window.scrollTo({ top: chatWrap.scrollHeight - 50, behavior: 'smooth' })
     }
   },
   300,
