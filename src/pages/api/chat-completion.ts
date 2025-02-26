@@ -32,13 +32,14 @@ const handler = async (req: Request): Promise<Response> => {
     let model: string
     if (useAzureOpenAI) {
       let apiBaseUrl = process.env.AZURE_OPENAI_API_BASE_URL
-      const version = '2024-02-01'
+      const version = process.env.AZURE_OPENAI_MODEL_VERSION || '2024-02-15-preview'
       const deployment = process.env.AZURE_OPENAI_DEPLOYMENT || ''
       if (apiBaseUrl && apiBaseUrl.endsWith('/')) {
         apiBaseUrl = apiBaseUrl.slice(0, -1)
       }
       apiUrl = `${apiBaseUrl}/openai/deployments/${deployment}/chat/completions?api-version=${version}`
       apiKey = process.env.AZURE_OPENAI_API_KEY || ''
+      console.log(apiUrl)
       model = '' // Azure Open AI always ignores the model and decides based on the deployment name passed through.
     } else {
       let apiBaseUrl = process.env.OPENAI_API_BASE_URL || 'https://api.openai.com'

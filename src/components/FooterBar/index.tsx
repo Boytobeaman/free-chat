@@ -11,7 +11,7 @@ const { Footer } = Layout
 const FooterBar = () => {
   return (
     <Footer className={styles.footer}>
-      <VersionBar className={styles.versionBar} />
+      {/* <VersionBar className={styles.versionBar} /> */}
     </Footer>
   )
 }

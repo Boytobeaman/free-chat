@@ -26,6 +26,10 @@ const ChatGPT = (props: ChatGPTProps) => {
         onClear={onClear}
         onStop={onStop}
       />
+      <div className="wei-chat">
+        <p className='sponsor'>如果这个网站帮到了您，欢迎赞助，非常感谢！ 这样服务就能永久免费下去！！！</p>
+        <img src="/wei-c-code.png" alt="免费chatgpt" />
+      </div>
     </div>
   )
 }

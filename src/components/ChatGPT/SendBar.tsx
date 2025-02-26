@@ -1,9 +1,27 @@
 import React, { KeyboardEventHandler, useRef } from 'react'
-
+import { Button } from 'antd';
 import { ClearOutlined, SendOutlined } from '@ant-design/icons'
 
 import { ChatRole, SendBarProps } from './interface'
 import Show from './Show'
+import './SendBar.less'
+
+const mostAskedQuestions = [
+  "如何成为有钱人",
+  "为什么穷人越多富人越富",
+  "未来有哪些泡沫会破灭",
+  "为什么打工发不了财",
+  "有哪些谣言坑惨了我们",
+  "如何让人生不留遗憾",
+  "男女之间有没有纯友谊",
+  "如何追到自己喜欢的女生",
+  "仿制药真的比原研药差吗",
+  "如何改善睡眠质量",
+  "你觉得人类未来会怎样",
+  "如何与伴侣更好的沟通",
+  "推荐一部好看的电影",
+  "有哪些比较合适的副业",
+]
 
 const SendBar = (props: SendBarProps) => {
   const { loading, disabled, onSend, onClear, onStop } = props
@@ -59,24 +77,39 @@ const SendBar = (props: SendBarProps) => {
       }
       loading={loading}
     >
-      <div className="send-bar">
-        <textarea
-          ref={inputRef!}
-          className="input"
-          disabled={disabled}
-          placeholder="Shift + Enter for new line"
-          autoComplete="off"
-          rows={1}
-          onKeyDown={onKeydown}
-          onInput={onInputAutoSize}
-        />
-        <button className="button" title="Send" disabled={disabled} onClick={handleSend}>
-          <SendOutlined />
-        </button>
-        <button className="button" title="Clear" disabled={disabled} onClick={handleClear}>
-          <ClearOutlined />
-        </button>
+      <div className="send-bar-wrap">
+        <div className="send-bar">
+          <textarea
+            ref={inputRef!}
+            className="input"
+            disabled={disabled}
+            placeholder="Shift + Enter 换行"
+            autoComplete="off"
+            rows={1}
+            onKeyDown={onKeydown}
+            onInput={onInputAutoSize}
+          />
+          <button className="button" title="Send" disabled={disabled} onClick={handleSend}>
+            <SendOutlined />
+          </button>
+          <button className="button" title="Clear" disabled={disabled} onClick={handleClear}>
+            <ClearOutlined />
+          </button>
+        </div>
+        <div className='most-ask-q'>
+          {mostAskedQuestions.map((item) => 
+          (<Button shape="round" key={item} size={'sm'} onClick={() =>{
+            if(inputRef.current){
+              inputRef.current.value=item
+            }
+          }}>
+            {item}
+          </Button>
+          ))}
+          
+        </div>
       </div>
+      
     </Show>
   )
 }
