@@ -69,6 +69,7 @@ const SendBar = (props: SendBarProps) => {
     <Show
       fallback={
         <div className="thinking">
+          <div className="loader"></div>
           <span>Please wait ...</span>
           <div className="stop" onClick={onStop}>
             Stop
@@ -91,6 +92,7 @@ const SendBar = (props: SendBarProps) => {
           />
           <button className="button" title="Send" disabled={disabled} onClick={handleSend}>
             <SendOutlined />
+            发送
           </button>
           <button className="button" title="Clear" disabled={disabled} onClick={handleClear}>
             <ClearOutlined />
@@ -101,6 +103,7 @@ const SendBar = (props: SendBarProps) => {
           (<Button shape="round" key={item} onClick={() =>{
             if(inputRef.current){
               inputRef.current.value=item
+              handleSend()
             }
           }}>
             {item}
