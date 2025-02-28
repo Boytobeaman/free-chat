@@ -39,6 +39,14 @@ const SendBar = (props: SendBarProps) => {
     if (inputRef.current) {
       inputRef.current.value = ''
       inputRef.current.style.height = 'auto'
+      setTimeout(() => {
+        inputRef?.current?.scrollIntoView({
+          behavior: 'smooth', // 平滑滚动
+          block: 'center',    // 垂直对齐方式
+          inline: 'nearest'   // 水平对齐方式
+        });
+      }, 500);
+      
       onClear()
     }
   }
