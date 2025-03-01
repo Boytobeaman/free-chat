@@ -4,6 +4,7 @@ import ClipboardJS from 'clipboard'
 import { throttle } from 'lodash-es'
 
 import { ChatGPTProps, ChatMessage, ChatRole } from './interface'
+const sponsorMessage = '请赞助以获得无限访问权限,微信chatgpt116688'
 
 const scrollDown = throttle(
   () => {
@@ -73,8 +74,9 @@ export const useChatGPT = (props: ChatGPTProps) => {
   }
 
   const fetchMessage = async (messages: ChatMessage[]) => {
+    currentMessage.current = ''
     try {
-      currentMessage.current = ''
+     
       controller.current = new AbortController()
       setLoading(true)
 
@@ -101,6 +103,8 @@ export const useChatGPT = (props: ChatGPTProps) => {
       archiveCurrentMessage()
     } catch (e) {
       console.error(e)
+      currentMessage.current = sponsorMessage
+      alert(sponsorMessage)
       setLoading(false)
       return
     }
