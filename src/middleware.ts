@@ -6,7 +6,7 @@ const rateLimit = new Map();
 export function middleware(request: NextRequest) {
   const ip = request.ip ?? '127.0.0.1';
   const limit = 15;
-  const timeWindow = 60 * 1000; // 1 minute
+  const timeWindow = 60* 60 * 1000; // 60 minute
 
   const userRequests = rateLimit.get(ip) ?? {
     count: 0,
