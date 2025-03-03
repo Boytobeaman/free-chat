@@ -1,10 +1,9 @@
 import React, { KeyboardEventHandler, useRef } from 'react'
 import { Button } from 'antd';
 import { ClearOutlined, SendOutlined } from '@ant-design/icons'
-
+import Link from 'next/link'
 import { ChatRole, SendBarProps } from './interface'
 import Show from './Show'
-import './SendBar.less'
 
 const mostAskedQuestions = [
   "如何成为有钱人",
@@ -90,7 +89,7 @@ const SendBar = (props: SendBarProps) => {
         <div className="send-bar">
           <textarea
             ref={inputRef!}
-            className="input"
+            className="input bg-white"
             disabled={disabled}
             placeholder="Shift + Enter 换行"
             autoComplete="off"
@@ -98,7 +97,7 @@ const SendBar = (props: SendBarProps) => {
             onKeyDown={onKeydown}
             onInput={onInputAutoSize}
           />
-          <button className="button" title="Send" disabled={disabled} onClick={handleSend}>
+          <button className="button flex items-center" title="Send" disabled={disabled} onClick={handleSend}>
             <SendOutlined />
             发送
           </button>
@@ -117,7 +116,9 @@ const SendBar = (props: SendBarProps) => {
             {item}
           </Button>
           ))}
-          
+          <div className='text-center'>
+            <span className='keyword'><Link href="/chatgpt-prompts" className="!underline">更多 gpt指令 </Link></span>
+          </div>
         </div>
       </div>
       

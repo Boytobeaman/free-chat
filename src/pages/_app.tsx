@@ -1,5 +1,6 @@
 import Head from 'next/head'
-import '@/styles/globals.css'
+import '@/styles/globals.scss'
+import '@/styles/footer.scss'
 import 'antd/dist/antd.css'
 import type { AppProps } from 'next/app'
 

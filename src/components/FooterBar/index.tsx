@@ -1,10 +1,9 @@
 import React from 'react'
 
 import { Layout, Typography, Card, List } from 'antd';
-
+import Link from 'next/link'
 import VersionBar from './VersionBar'
 
-import './index.less'
 const { Title, Paragraph } = Typography;
 const { Footer } = Layout
 
@@ -33,7 +32,7 @@ const FooterBar = () => {
     <Footer className='footer'>
       {/* <VersionBar className={styles.versionBar} /> */}
 
-      <div className="container">
+      <div className="">
         <Card className='mainCard'>
           <Typography>
             <Title level={3}>ChatGPT中文版 - 您的智能AI对话助手</Title>
@@ -53,13 +52,13 @@ const FooterBar = () => {
                 </List.Item>
               )}
             />
-
             <Paragraph className="conclusion">
               无论您是学生、职场人士还是对AI技术感兴趣的用户，都能在这里找到ChatGPT的强大应用价值。
               立即体验ChatGPT中文版，开启您的AI智能对话之旅！
             </Paragraph>
 
             <div className="keywords">
+              <span className='keyword'><Link href="/chatgpt-prompts">gpt 指令大全 </Link></span>
               {keywords.map((keyword, index) => (
                 <span key={index} className="keyword">{keyword}</span>
               ))}
