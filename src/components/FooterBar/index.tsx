@@ -62,12 +62,10 @@ const FooterBar = () => {
               {keywords.map((keyword, index) => (
                 <span key={index} className="keyword">{keyword}</span>
               ))}
+              <span className='keyword'><Link href="https://www.chatgpt-use.com/free-ai-tools">Free AI tools </Link></span>
             </div>
           </Typography>
-          <div className="wei-chat">
-            <p className='sponsor'>如果这个网站帮到了您，欢迎赞助，非常感谢！ 这样服务就能永久免费下去！！！</p>
-            <img src="/wei-c-code.png" alt="免费chatgpt" />
-          </div>
+        
         </Card>
         
     </div>
